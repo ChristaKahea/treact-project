@@ -240,7 +240,7 @@ header .row {
 .header__email--btn {
   z-index: 2;
   margin: 8px;
-  height: calc(100%-16px);
+  height: calc(100% - 16px);
   border-radius: 500px;
   width: 160px;
   border: medium;
