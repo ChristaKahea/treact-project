@@ -18,9 +18,6 @@ html {
   overflow-y: scroll;
 }
 
-.container {
-    padding: 96px 0px;
-}
 
 img {
   width: 100%;
@@ -28,6 +25,14 @@ img {
 
 button {
   cursor: pointer;
+}
+
+button {
+  appearance: auto;
+}
+
+button:active {
+  transform: translateY(1px);
 }
 
 body {
@@ -81,21 +86,9 @@ h4 {
     margin-inline-start: 0px;
 }
 
-button {
-    cursor: pointer;
-    border: medium;
-}
-
-.btn {
-    background-color: rgb(100, 21, 255);
-    padding: 12px 32px;
-    border: medium;
-    border-radius: 500px;
-    font-size: 14px;
-    color: rgb(255, 255, 255);
-    font-weight: bold;
-    transition: 300ms;
-    cursor: pointer;
+p {
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 /* 
@@ -133,6 +126,12 @@ nav {
   letter-spacing: 0.6px;
 }
 
+.nav__links {
+  display: flex;
+  align-items: center;
+  padding-bottom: 2px;
+}
+
 .nav__link {
   font-size: 14px;
   font-weight: 600;
@@ -140,11 +139,27 @@ nav {
   letter-spacing: 0.35px;
   border-bottom: 2px solid transparent;
   position: relative;
-  transition: all 300ms;
+  transition: 300ms;
 }
 
 .nav__link {
   margin: 0 24px;
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 100%;
+  background: #6415ff;
+  transition: all 300ms ease;
+  opacity: 0;
+}
+
+.nav__link:hover::after {
+  opacity: 1;
 }
 
 .login {
@@ -152,27 +167,43 @@ nav {
 }
 
 .nav__link--primary {
-  margin: 2px 0px 0px;
+  margin: 0;
   padding: 10px 32px;
+  margin-top: 2px;
   border-radius: 9999px;
-  color: rgb(255, 255, 255);
-  background-color: rgb(100, 21, 255);
+  color: #fff;
+  background-color: #6415ff;
   line-height: 1.5;
-  border: medium;
+  border: none;
   width: auto;
-  transition: 300ms;
+  transition: all 300ms ease;
+}
+
+.nav__link--primary:hover {
+  background-color: rgba(80, 17, 204);
+}
+
+.nav__link--primary::after {
+  content:"";
+  width: 0;
+  height: 0;
 }
 
 .btn__menu {
   display: none;
   background-color: transparent;
-  border: medium;
-  transition: 300ms;
+  border: none;
+  transition: all 300ms ease;
 }
 
-.btn__menu--svg:hover {
-  filter: invert(26%) sepia(94%) saturate(7476%) hue-rotate(261deg)
-    brightness(94%) contrast(115%);
+svg.btn__menu--svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .modal {
@@ -231,6 +262,10 @@ nav {
   right: 18px;
 }
 
+/* .menu {
+  visibility: hidden;
+} */
+
 /* 
 
 HEADER / ABOUT US ↓
@@ -242,7 +277,7 @@ HEADER / ABOUT US ↓
 }
 
 .header__description--para {
-  margin: 32px 8px;
+  margin: 32px 0;
 }
 
 header .row {
@@ -264,7 +299,7 @@ header .row {
 .header__email--input {
   width: 100%;
   border-radius: 500px;
-  border: 2px solid rgb(299, 231, 235);
+  border: 2px solid rgb(229, 231, 235);
   padding: 20px 192px 20px 32px;
   color: rgb(36, 62, 99);
   font-size: 16px;
@@ -276,18 +311,26 @@ header .row {
   transition: border-color 300ms;
 }
 
+.header__email--input:hover {
+  border-color: rgba(160, 174, 192);
+}
+
 .header__email--btn {
   z-index: 2;
   margin: 8px;
   height: calc(100% - 16px);
   border-radius: 500px;
   width: 160px;
-  border: medium;
-  background-color: rgb(100, 21, 255);
+  border: none;
+  background-color: #6415ff;
   color: #fff;
   font-weight: 700;
   font-size: 16px;
   transition: all 300ms ease;
+}
+
+.header__email--btn:hover {
+  background-color: rgba(60, 13, 153);
 }
 
 .header__customers--title {
@@ -295,6 +338,13 @@ header .row {
   color: #a0aec0;
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+p {
+  display: block;
+  margin-block-start: 1em;
+  margin-inline-start: 0px;
 }
 
 .header__customers {
@@ -433,6 +483,21 @@ QUALITY WORK ↓
     margin-top: 32px;
 }
 
+.btn:hover {
+  background-color: rgba(80, 17, 204);
+}
+.btn {
+  background-color:#6415ff;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 500px;
+  font-size: 14px;
+  color:#fff;
+  font-weight: bold;
+  transition: all 300ms ease;
+  cursor: pointer;
+}
+
 
 .quality__img--wrapper {
     border-radius: 4px;
@@ -558,15 +623,21 @@ VALUES ↓
 }
 
 .values__description {
-  padding: 32px 64px 32px 0px;
+  padding: 32px 64px 32px 0;
 }
 
 .values__list {
-  margin-left: 0%;
+  margin-left: 0px;
   margin-right: 0px;
   display: flex;
   max-width: none;
   flex-direction: row;
+}
+
+
+.value:nth-of-type(1) {
+  margin-top: 32px;
+  margin-right: 32px;
 }
 
 .value {
@@ -586,14 +657,20 @@ VALUES ↓
   margin-left: 12px;
   font-size: 20px;
   font-weight: bold;
-  color: rgb(36 62 99);
+  color: #243e63;
 }
 
 .value__para {
   margin-top: 16px;
   line-height: 1.625;
-  color: rgb(113 128 150);
+  color: #718096;
 }
+
+
+.value:nth-of-type(2) {
+  margin-top: 32px;
+}
+
 
 .value__img {
   width: 20px;
@@ -602,12 +679,12 @@ VALUES ↓
 
 .value:nth-child(1)
 .value__img--wrapper {
-  background-color: rgb(154 230 180);
+  background-color: #9ae6b4;
 }
 
 .value:nth-child(2)
 .value__img--wrapper {
-  background-color: rgb(254 178 178);
+  background-color: #fed2d2;
 }
 
 .value__img--wrapper {
@@ -619,19 +696,11 @@ VALUES ↓
   height: 36px;
 }
 
-svg.value__img {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke-width: 2px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+#values .btn {
+  margin-top: 48px;;
 }
 
-svg:not(:root) {
-  overflow-x: hidden;
-  overflow-y: hidden;
-}
+
 
 /*
 
@@ -683,6 +752,10 @@ rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
   color: #f7fafc;
   background: linear-gradient(115deg, rgb(56 178 172) 0%,rgb(129 230 217) 100%
   );
+}
+
+.plan__button:hover {
+  background-color: rgb(129 230 217);
 }
 
 .plan__stripe {
@@ -1033,12 +1106,6 @@ svg:not(:root) {
   overflow-y: hidden;
 }
 
-:not(svg) {
-  transform-origin-x: 0px;
-  transform-origin-y: 0px;
-  transform-box: view-box;
-}
-
 path {
   fill: rgb(80 17 204);
 }
@@ -1189,7 +1256,7 @@ footer {
 }
 
 
-.footer__column-link:after {
+.footer__column--link:after {
   content: "";
   position: absolute;
   left: 0;
