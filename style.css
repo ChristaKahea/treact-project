@@ -25,6 +25,7 @@ img {
 
 button {
   cursor: pointer;
+  border: none;
 }
 
 button {
@@ -682,6 +683,17 @@ VALUES ↓
   background-color: #9ae6b4;
 }
 
+.value:nth-child(1)
+svg.value__img {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: rgb(39 103 73);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .value:nth-child(2)
 .value__img--wrapper {
   background-color: #fed2d2;
@@ -694,6 +706,17 @@ VALUES ↓
   align-items: center;
   width: 36px;
   height: 36px;
+}
+
+.value:nth-child(2)
+svg.value__img {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: rgb(155 44 44);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #values .btn {
@@ -755,7 +778,9 @@ rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
 }
 
 .plan__button:hover {
-  background-color: rgb(129 230 217);
+  transform: translate(1px, -1px);
+  box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.04) 0px 10px 10px -5px;
 }
 
 .plan__stripe {
@@ -859,11 +884,8 @@ rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
 }
 
 .plan__button {
-  border-radius: 0.25rem;
-  background-color: rgb(100 21 255);
   padding: 0.75rem 2rem;
   font-weight: 700;
-  color: rgb(247 250 252);
   transition: all 300ms ease;
   width: 100%;
   border-radius: 9999px;
@@ -887,9 +909,6 @@ rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
   );
 }
 
-button {
-  appearance: auto;
-}
 
 .plans__blob {
   z-index: -10;
@@ -901,17 +920,6 @@ button {
   width: 256px;
   opacity: 0.25;
 }
-
-svg.plans__blob {
-  width: 600px;
-  height: 600px;
-}
-
-svg:not(:root) {
-  overflow-x: hidden;
-  overflow-y: hidden;
-}
-
 
 /* 
 
@@ -1057,19 +1065,6 @@ TESTIMONIALS ↓
   height: 16px;
 }
 
-svg {
-  fill: none;
-  stroke: rgb(100 21 255);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 3px;
-}
-
-svg:not(:root) {
-  overflow-x: hidden;
-  overflow-y: hidden;
-}
-
 .divider {
   margin-top: 0.75rem;
   margin-bottom: 0.75rem;
@@ -1099,15 +1094,6 @@ START / CALL TO ACTION ↓
   transform: translate(-5rem, 8rem);
   color: rgb(80 17 204);
   opacity: 0.5;
-}
-
-svg:not(:root) {
-  overflow-x: hidden;
-  overflow-y: hidden;
-}
-
-path {
-  fill: rgb(80 17 204);
 }
 
 .start__blob--2 {
@@ -1166,6 +1152,10 @@ path {
   transition: all 300ms ease;
 }
 
+.start__button:hover:nth-child(1) {
+  background: rgba(229, 62, 62);
+}
+
 .start__button {
   padding: 20px 40px;
   border-radius: 500px;
@@ -1181,6 +1171,11 @@ path {
 .start__button:nth-child(2) {
   border: 1px solid rgb(160 174 192);
   transition: all 300ms ease;
+}
+
+.start__button:hover:nth-child(2) {
+  background: rgba(247, 250, 252);
+  color: rgb(100 21 255);
 }
 
 
@@ -1268,6 +1263,10 @@ footer {
   opacity: 0;
 }
 
+.footer__column--link:hover:after {
+  opacity: 1;
+}
+
 .footer__divider {
   width: 100%;
   height: 2px;
@@ -1334,9 +1333,6 @@ footer {
   width: 16px;
 }
 
-svg {
-  fill: currentColor;
-}
 
 
 /* 
@@ -1349,15 +1345,138 @@ MOBILE RESPONSIVENESS ↓
   header .row {
     align-items: flex-end;
   }
+  h1 {
+    font-size: 36px;
+    color: #1a202c;
+    line-height: 1.25;
+  }
+  .header__description--para {
+    font-size: 16px;
+  }
+  .header__customers {
+    padding-right: 64px;
+  }
+  .header__img--wrapper {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .header__img {
+    max-width: 512px;
+  }
+  .steps__grid {
+    height: 5rem;
+    width: 5rem;
+    bottom: -50px;
+  }
+  .plan__bottom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .plan__button {
+    max-width: none;
+  }
+  .testimonial__img {
+    width: 40%;
+  }
+  .testimonial__description {
+    width: calc(60%);
+  }
 }
 
 @media (max-width: 1024px) {
   .btn__menu {
     display: block;
   }
+  .nav__links {
+    display: none;
+  }
   header .row {
     flex-direction: column;
     align-items: center;
+  }
+  .header__description {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .header__description, .header__img--wrapper {
+    width: 100%;
+    max-width: 512px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .header__description--para {
+    margin: 20px 0;
+  }
+  .header__customers--title, .header__img--wrapper {
+    margin-top: 48px;
+  }
+  .header__customers {
+    padding-right: 0;
+  }
+  #features .section__title, #pricing .section__title {
+    font-size: 48px;
+  }
+  .features {
+    max-width: 768px;
+  }
+  .feature {
+    width: calc(50%);
+  }
+  .feature__row {
+    padding: 32px 8px;
+    margin: 0 16px;
+  }
+  .feature__title {
+    line-height: 1;
+  }
+  .feature__para {
+    max-width: none;
+  }
+  .quality__description {
+    margin-right: 0px;
+    padding-right: 48px;
+  }
+  .section__title {
+    font-size: 36px;
+  }
+  .section__para {
+    font-size: 16px;
+  }
+  .values__list{
+    max-width: 20rem;
+    flex-direction: column; 
+  }
+  .plans {
+    flex-direction: column;
+    align-items: center;
+  }
+  .plan {
+    margin-right: 0px;
+  }
+  .testimonials__description {
+    padding-left: 48px;
+  }
+  #testimonials .section__title {
+    font-size: 36px;
+  }
+  .start__row {
+    flex-direction: column;
+  }
+  .start__title {
+    text-align: center;
+    width: 100%;
+    max-width: 512px;
+  }
+  .start___buttons {
+    width: auto;
+    margin-top: 24px;
+  }
+  .start__button {
+    padding: 16px 32px;
   }
   footer {
     padding: 80px 32px;
